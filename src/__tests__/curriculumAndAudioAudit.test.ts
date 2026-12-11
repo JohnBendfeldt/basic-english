@@ -19,6 +19,10 @@ describe('English Curriculum Integrity & Pre-Rendered Neural Audio Audit', () =>
       expect(item.meaning?.trim().length).toBeGreaterThan(0);
       expect(item.icon?.trim().length).toBeGreaterThan(0);
     }
+
+    const letterP = englishData.alphabet.find((item) => item.letter === 'P');
+    expect(letterP?.word).toBe('Pen');
+    expect(letterP?.word?.toLowerCase().startsWith('ph')).toBe(false);
   });
 
   it.each([
