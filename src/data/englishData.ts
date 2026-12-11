@@ -130,9 +130,9 @@ const alphabet: AlphabetItem[] = [
     letter: 'P',
     pronunciation: '/piː/',
     example: 'as in Please, Pen',
-    word: 'Phone',
-    meaning: 'Noun: Mobile device ("ph" sounds like /f/)',
-    icon: '📱'
+    word: 'Pen',
+    meaning: 'Noun: Writing tool with ink',
+    icon: '🖊️'
   },
   {
     letter: 'Q',

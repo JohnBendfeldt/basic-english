@@ -69,7 +69,7 @@ ALPHABET_DATA = [
     ("M", "Milk"),
     ("N", "Name"),
     ("O", "Orange"),
-    ("P", "Phone"),
+    ("P", "Pen"),
     ("Q", "Quiet"),
     ("R", "Road"),
     ("S", "School"),
