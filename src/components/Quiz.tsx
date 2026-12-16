@@ -342,22 +342,49 @@ const getAudioCategory = (questionType: string): 'alphabet' | 'phrases' | 'numbe
   }
 };
 
+export const levenshteinDistance = (rawA: string, rawB: string): number => {
+  const MAX_LEN = 250;
+  const a = rawA.length > MAX_LEN ? rawA.slice(0, MAX_LEN) : rawA;
+  const b = rawB.length > MAX_LEN ? rawB.slice(0, MAX_LEN) : rawB;
+  if (a.length < b.length) return levenshteinDistance(b, a);
+  if (b.length === 0) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const curr = new Array<number>(b.length + 1);
+    curr[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+    }
+    prev = curr;
+  }
+  return prev[b.length];
+};
+
 const Quiz: React.FC<QuizProps> = ({ data }) => {
   // Active topic filter (persisted across sessions)
   const [activeCategory, setActiveCategory] = useState<QuizCategoryFilter>(() => {
-    const saved = localStorage.getItem('english_quiz_category');
-    if (saved === 'all' || saved === 'alphabet' || saved === 'basicPhrases' || saved === 'commonWords' || saved === 'numbers') {
-      return saved;
+    try {
+      const saved = localStorage.getItem('english_quiz_category');
+      if (saved === 'all' || saved === 'alphabet' || saved === 'basicPhrases' || saved === 'commonWords' || saved === 'numbers') {
+        return saved;
+      }
+    } catch {
+      // ignore storage errors in restricted contexts
     }
     return 'all';
   });
 
   // Session Goal: 5, 10, or 20 questions (persisted across sessions)
   const [sessionGoal, setSessionGoal] = useState<number>(() => {
-    const saved = localStorage.getItem('english_quiz_goal');
-    if (saved) {
-      const num = parseInt(saved, 10);
-      if ([5, 10, 20].includes(num)) return num;
+    try {
+      const saved = localStorage.getItem('english_quiz_goal');
+      if (saved) {
+        const num = parseInt(saved, 10);
+        if ([5, 10, 20].includes(num)) return num;
+      }
+    } catch {
+      // ignore storage errors in restricted contexts
     }
     return 10;
   });
@@ -596,25 +623,6 @@ const Quiz: React.FC<QuizProps> = ({ data }) => {
       }
     }
     return false;
-  };
-
-  const levenshteinDistance = (rawA: string, rawB: string): number => {
-    const MAX_LEN = 250;
-    const a = rawA.length > MAX_LEN ? rawA.slice(0, MAX_LEN) : rawA;
-    const b = rawB.length > MAX_LEN ? rawB.slice(0, MAX_LEN) : rawB;
-    if (a.length < b.length) return levenshteinDistance(b, a);
-    if (b.length === 0) return a.length;
-    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) {
-      const curr = new Array<number>(b.length + 1);
-      curr[0] = i;
-      for (let j = 1; j <= b.length; j++) {
-        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-        curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
-      }
-      prev = curr;
-    }
-    return prev[b.length];
   };
 
   // Build the complete list of all curriculum questions with canonical per-word IDs

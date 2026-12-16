@@ -69,11 +69,11 @@ The canonical schema lives in [`docs/schema.sql`](schema.sql) and links directly
   - Tracks completed quiz category, `score`, `total_questions`, generated `percentage`, and `completed_at` timestamp.
   - Enforces `CHECK (score >= 0 AND score <= total_questions)` and `CHECK (total_questions > 0 AND total_questions <= 500)`.
 * **`public.word_progress`**:
-  - Tracks per-item spaced-repetition performance (`word_id`, `category`, `prompt`, `answer`, `target`, `times_correct`, `times_incorrect`, `last_tested_at`, `mastery_level`).
-  - Enforces `UNIQUE (user_id, word_id)` and `CHECK (mastery_level BETWEEN 0 AND 5)`.
+  - Tracks per-item spaced-repetition performance (`language_id`, `word_id`, `category`, `prompt`, `answer`, `target`, `times_correct`, `times_incorrect`, `last_tested_at`, `mastery_level`).
+  - Enforces `UNIQUE (user_id, language_id, word_id)` and `CHECK (mastery_level BETWEEN 0 AND 5)` across the shared Basic Language School database.
   - Mastery increases by `+1` per correct attempt and decreases by `-1` per miss (clamped `0`–`5`). Missed words remain in **Words to Review** until reaching `mastery_level >= 2`, and items reaching `mastery_level >= 5` are marked mastered.
 * **Privilege & RLS Isolation**:
-  - `REVOKE ALL` from `anon`; `GRANT` least-privilege operations exclusively to `authenticated`.
+  - `REVOKE ALL` from `PUBLIC`, `anon`, and `authenticated` first; `GRANT` least-privilege operations exclusively to `authenticated`.
   - Explicit `SELECT`, `INSERT`, `UPDATE`, and `DELETE` RLS policies restrict every query and mutation to `auth.uid() = user_id`.
 
 ---

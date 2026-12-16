@@ -538,6 +538,9 @@ export function slugifyAudioKey(text: string): string {
   return normalizeAudioKey(text).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 }
 
+const hasOwn = (obj: object, key: string): boolean =>
+  Object.prototype.hasOwnProperty.call(obj, key);
+
 export function getLocalAudioUrl(text: string, category?: string): string | null {
   if (!text) return null;
 
@@ -552,14 +555,14 @@ export function getLocalAudioUrl(text: string, category?: string): string | null
   const slug = slugifyAudioKey(text);
 
   // 1. Category-specific lookup
-  if (catAlias && AUDIO_CATEGORY_MAP[catAlias]) {
+  if (catAlias && hasOwn(AUDIO_CATEGORY_MAP, catAlias)) {
     const catMap = AUDIO_CATEGORY_MAP[catAlias];
-    if (catMap[slug]) return catMap[slug];
-    if (catMap[normalized]) return catMap[normalized];
+    if (hasOwn(catMap, slug)) return catMap[slug];
+    if (hasOwn(catMap, normalized)) return catMap[normalized];
   }
 
   // 2. Direct normalized text map lookup
-  if (AUDIO_TEXT_MAP[normalized]) {
+  if (hasOwn(AUDIO_TEXT_MAP, normalized)) {
     return AUDIO_TEXT_MAP[normalized];
   }
 
@@ -568,25 +571,27 @@ export function getLocalAudioUrl(text: string, category?: string): string | null
     const primary = text.split('/')[0];
     const primaryNorm = normalizeAudioKey(primary);
     const primarySlug = slugifyAudioKey(primary);
-    if (catAlias && AUDIO_CATEGORY_MAP[catAlias]) {
+    if (catAlias && hasOwn(AUDIO_CATEGORY_MAP, catAlias)) {
       const catMap = AUDIO_CATEGORY_MAP[catAlias];
-      if (catMap[primarySlug]) return catMap[primarySlug];
-      if (catMap[primaryNorm]) return catMap[primaryNorm];
+      if (hasOwn(catMap, primarySlug)) return catMap[primarySlug];
+      if (hasOwn(catMap, primaryNorm)) return catMap[primaryNorm];
     }
-    if (AUDIO_TEXT_MAP[primaryNorm]) {
+    if (hasOwn(AUDIO_TEXT_MAP, primaryNorm)) {
       return AUDIO_TEXT_MAP[primaryNorm];
     }
     for (const cat of Object.keys(AUDIO_CATEGORY_MAP)) {
-      if (AUDIO_CATEGORY_MAP[cat][primarySlug]) {
-        return AUDIO_CATEGORY_MAP[cat][primarySlug];
+      const catMap = AUDIO_CATEGORY_MAP[cat];
+      if (hasOwn(catMap, primarySlug)) {
+        return catMap[primarySlug];
       }
     }
   }
 
   // 4. Fallback search across all categories by slug
   for (const cat of Object.keys(AUDIO_CATEGORY_MAP)) {
-    if (AUDIO_CATEGORY_MAP[cat][slug]) {
-      return AUDIO_CATEGORY_MAP[cat][slug];
+    const catMap = AUDIO_CATEGORY_MAP[cat];
+    if (hasOwn(catMap, slug)) {
+      return catMap[slug];
     }
   }
 

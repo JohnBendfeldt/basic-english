@@ -4,10 +4,10 @@ An interactive, responsive English language learning application featuring pre-r
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-basicenglish.school-4f46e5?style=for-the-badge&logo=google-chrome&logoColor=white)](https://basicenglish.school)
 [![React](https://img.shields.io/badge/React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript%205-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript%207-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-22%20LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![Vite](https://img.shields.io/badge/Vite%206-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Vitest](https://img.shields.io/badge/Vitest-112_Passing-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Vite](https://img.shields.io/badge/Vite%208-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-Auth%20%26%20RLS-3ECF8E?style=for-the-badge&logo=supabase&logoColor=black)](https://supabase.com/)
 [![PWA](https://img.shields.io/badge/PWA-Ready-f59e0b?style=for-the-badge&logo=pwa&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)
 [![Netlify](https://img.shields.io/badge/Hosted%20on-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://basicenglish.school)
@@ -23,7 +23,7 @@ Built with modern web performance and security in mind, it pairs pre-rendered ne
 
 * 🚀 **Primary Domain**: [https://basicenglish.school](https://basicenglish.school)
 * 🔄 **Redirect Domain**: `basicenglish.academy` automatically redirects (`301` permanent) to `basicenglish.school` to consolidate search ranking and user progress.
-* 🌐 **Multi-Language Hub**: Part of [Basic Language School](https://basiclanguage.school) (15+ world languages across 210 bidirectional pairs).
+* 🌐 **Multi-Language Hub & Sister Apps**: Part of [Basic Language School](https://basiclanguage.school) (15 world languages, [English Grammar & Flashcards](https://basiclanguage.school/learn/en/grammar), [Basic French](https://basicfrench.org), and [Basic Russian](https://basicrussian.org)) sharing unified OAuth & cloud progress sync.
 
 ---
 
@@ -48,10 +48,10 @@ Built with modern web performance and security in mind, it pairs pre-rendered ne
 
 ## 🔒 Security Architecture
 
-* **Strict Content Security Policy (CSP)**: Enforces `script-src 'self'` (no `'unsafe-inline'` or `'unsafe-eval'`), `object-src 'none'`, `base-uri 'self'`, `frame-ancestors 'none'`, `worker-src 'self'`, and `upgrade-insecure-requests`.
-* **OWASP HTTP Headers**: Configured in [`netlify.toml`](netlify.toml) with HSTS (`max-age=31536000; includeSubDomains; preload`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Opener-Policy: same-origin-allow-popups`, `Referrer-Policy: strict-origin-when-cross-origin`, and restrictive `Permissions-Policy`.
-* **Database Row Level Security (RLS) & Constraints**: PostgreSQL tables (`public.quiz_sessions`, `public.word_progress`) revoke `anon` access, enforce `auth.uid() = user_id` RLS policies across all `SELECT`/`INSERT`/`UPDATE`/`DELETE` operations, and validate score/mastery bounds via SQL `CHECK` constraints (see [`docs/schema.sql`](docs/schema.sql)).
-* **Zero Password Handling & Safe Client Storage**: Passwordless federated OAuth 2.0 / OIDC sign-in, strict `https:` validation on Supabase endpoints and OAuth avatar URLs (`referrerPolicy="no-referrer"`), and prototype-pollution-safe `localStorage` parsing.
+* **Strict Content Security Policy (CSP)**: Enforces `script-src 'self'` (no `'unsafe-inline'` or `'unsafe-eval'`), `object-src 'none'`, `frame-src 'none'`, `base-uri 'self'`, `frame-ancestors 'none'`, `worker-src 'self'`, and `upgrade-insecure-requests`.
+* **OWASP HTTP Headers**: Configured in [`netlify.toml`](netlify.toml) with HSTS (`max-age=63072000; includeSubDomains; preload`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Opener-Policy: same-origin-allow-popups`, `Cross-Origin-Resource-Policy: same-origin`, `Referrer-Policy: strict-origin-when-cross-origin`, and restrictive `Permissions-Policy`.
+* **Database Row Level Security (RLS) & Constraints**: PostgreSQL tables (`public.quiz_sessions`, `public.word_progress`) revoke default `PUBLIC`/`anon` privileges, enforce `auth.uid() = user_id` RLS policies across `SELECT`/`INSERT`/`UPDATE`/`DELETE`, and validate score/mastery/language bounds via SQL `CHECK` constraints (see [`docs/schema.sql`](docs/schema.sql)).
+* **Zero Password Handling & Safe Client Storage**: Passwordless federated OAuth 2.0 / OIDC sign-in with PKCE + CSRF `state`/`nonce` verification, strict `https:` validation on Supabase endpoints and OAuth avatar URLs (`referrerPolicy="no-referrer"`), and prototype-pollution-safe `localStorage` parsing.
 
 *Detailed system architecture and database design are documented in [`docs/BACKEND_PLAN.md`](docs/BACKEND_PLAN.md).*
 
@@ -68,8 +68,8 @@ This project is actively developed and architected using **Google Antigravity** 
 
 ## 🛠️ Tech Stack
 
-* **Frontend**: React 19, TypeScript 5.9, Modern CSS (CSS Variables, Flexbox, CSS Grid)
-* **Build Tool & PWA**: Vite 6, `@vitejs/plugin-react`, `vite-plugin-pwa` v2 (Workbox)
+* **Frontend**: React 19.3, TypeScript 7.0, Modern CSS (CSS Variables, Flexbox, CSS Grid)
+* **Build Tool & PWA**: Vite 8, `@vitejs/plugin-react` v6, `vite-plugin-pwa` v2 (Workbox)
 * **Auth & Cloud Database**: Supabase Auth (Google, Microsoft Entra ID, GitHub OAuth) + Supabase PostgreSQL with Row Level Security
 * **Testing**: Vitest 5, React Testing Library 16, JSDOM
 * **Audio**: Pre-rendered Microsoft Neural TTS (`edge-tts`) MP3s + Native Web Speech API fallback

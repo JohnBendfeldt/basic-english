@@ -253,7 +253,7 @@ describe('ProgressService - Storage Hardening, Legacy Migration & Signed-In Clou
     });
 
     it('fetches and aggregates cloud user stats and falls back locally on network error', async () => {
-      mockSignedIn({
+      const { chains } = mockSignedIn({
         quiz_sessions: {
           data: [
             { id: 's1', user_id: 'user-123', category: 'mixed', score: 8, total_questions: 10, percentage: null, completed_at: '2026-11-13T00:00:00Z' },
@@ -268,11 +268,16 @@ describe('ProgressService - Storage Hardening, Legacy Migration & Signed-In Clou
       });
 
       const stats = await ProgressService.getUserStats();
+      expect(chains.quiz_sessions[0].eq).toHaveBeenCalledWith('language_id', 'en');
+      expect(chains.word_progress[0].eq).toHaveBeenCalledWith('language_id', 'en');
       expect(stats.totalQuizzesTaken).toBe(1);
       expect(stats.averageScore).toBe(80);
       expect(stats.wordsMasteredCount).toBe(1);
       expect(stats.wordsLearningCount).toBe(1);
       expect(stats.wordsToReview.map((w) => w.wordId)).toEqual(['bread']);
+
+      await ProgressService.getMasteredWordIds();
+      expect(chains.word_progress[1].eq).toHaveBeenCalledWith('language_id', 'en');
 
       vi.spyOn(console, 'warn').mockImplementation(() => {});
       sb.client = {

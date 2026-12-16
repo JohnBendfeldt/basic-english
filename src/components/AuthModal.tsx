@@ -14,6 +14,7 @@ const sanitizeAuthError = (
 ): string => {
   if (!raw || typeof raw !== 'string') return fallback;
   const cleaned = raw
+    .slice(0, 500)
     .replace(/<[^>]*>/g, '')
     .replace(/https?:\/\/\S+/gi, '')
     .replace(/\s+/g, ' ')

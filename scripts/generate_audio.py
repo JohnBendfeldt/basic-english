@@ -373,6 +373,9 @@ export const AUDIO_TEXT_MAP: Record<string, string> = {json.dumps(text_to_path, 
 
 export const AUDIO_CATEGORY_MAP: Record<string, Record<string, string>> = {json.dumps(category_map, indent=2)};
 
+const hasOwn = (obj: object, key: string): boolean =>
+  Object.prototype.hasOwnProperty.call(obj, key);
+
 /**
  * Find pre-rendered audio file for given text and optional category
  */
@@ -387,23 +390,24 @@ export function getLocalAudioUrl(text: string, category?: string): string | null
     .trim();
 
   // 1. Direct normalized text map lookup
-  if (AUDIO_TEXT_MAP[normalized]) {{
+  if (hasOwn(AUDIO_TEXT_MAP, normalized)) {{
     return AUDIO_TEXT_MAP[normalized];
   }}
 
   // 2. Category-specific lookup
-  if (category && AUDIO_CATEGORY_MAP[category]) {{
+  if (category && hasOwn(AUDIO_CATEGORY_MAP, category)) {{
     const catMap = AUDIO_CATEGORY_MAP[category];
     const slug = normalized.replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-    if (catMap[slug]) return catMap[slug];
-    if (catMap[normalized]) return catMap[normalized];
+    if (hasOwn(catMap, slug)) return catMap[slug];
+    if (hasOwn(catMap, normalized)) return catMap[normalized];
   }}
 
   // 3. Fallback search across all categories by slug
   const slug = normalized.replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
   for (const cat of Object.keys(AUDIO_CATEGORY_MAP)) {{
-    if (AUDIO_CATEGORY_MAP[cat][slug]) {{
-      return AUDIO_CATEGORY_MAP[cat][slug];
+    const catMap = AUDIO_CATEGORY_MAP[cat];
+    if (hasOwn(catMap, slug)) {{
+      return catMap[slug];
     }}
   }}
 

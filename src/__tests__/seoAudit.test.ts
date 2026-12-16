@@ -145,4 +145,17 @@ describe('SEO, Structured Data, Sitemap & Asset Integrity Audit', () => {
       expect(html).toContain(`property="og:url" content="${BASE_URL}/${page}"`);
     }
   });
+
+  it('preserves cross-site links to Basic Language School Hub, English Grammar, and sister apps in index.html and SEO route generator', () => {
+    const generatorSrc = fs.readFileSync(path.join(ROOT_DIR, 'scripts/generate-seo-routes.mjs'), 'utf-8');
+    for (const expectedUrl of [
+      'https://basiclanguage.school/',
+      'https://basiclanguage.school/learn/en/grammar',
+      'https://basicfrench.org/',
+      'https://basicrussian.org/',
+    ]) {
+      expect(indexHtml).toContain(expectedUrl);
+      expect(generatorSrc).toContain(expectedUrl);
+    }
+  });
 });
