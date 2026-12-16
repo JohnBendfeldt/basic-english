@@ -119,6 +119,10 @@ export function generateSeoRoutes() {
 
   for (const route of ROUTES) {
     const canonicalUrl = `${BASE_URL}${route.path}`;
+    if (!canonicalUrl.startsWith('https://')) {
+      throw new Error(`Invalid non-HTTPS canonical URL: ${canonicalUrl}`);
+    }
+    const escapedCanonical = escapeHtml(canonicalUrl);
     const escapedTitle = escapeHtml(route.title);
     const escapedDesc = escapeHtml(route.description);
 
@@ -130,11 +134,11 @@ export function generateSeoRoutes() {
       )
       .replace(
         /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-        () => `<link rel="canonical" href="${canonicalUrl}" />`
+        () => `<link rel="canonical" href="${escapedCanonical}" />`
       )
       .replace(
         /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
-        () => `<meta property="og:url" content="${canonicalUrl}" />`
+        () => `<meta property="og:url" content="${escapedCanonical}" />`
       )
       .replace(
         /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
@@ -167,6 +171,10 @@ export function generateSeoRoutes() {
           <li><a href="/quiz">English Quiz</a></li>
           <li><a href="/privacy">Privacy Policy</a></li>
           <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="https://basiclanguage.school/">Basic Language School – Learn 15 World Languages Free</a></li>
+          <li><a href="https://basiclanguage.school/learn/en/grammar">English Grammar &amp; 14 Native Languages on Basic Language School</a></li>
+          <li><a href="https://basicfrench.org/">Basic French – Free Online French for Beginners</a></li>
+          <li><a href="https://basicrussian.org/">Basic Russian – Free Online Russian for Beginners</a></li>
         </ul>
       </nav>
     </noscript>`
@@ -174,14 +182,21 @@ export function generateSeoRoutes() {
 
     if (baseJsonLd) {
       const routeJsonLd = buildRouteJsonLd(baseJsonLd, route);
-      const serializedLd = JSON.stringify(routeJsonLd, null, 2).replace(/</g, '\\u003c');
+      const serializedLd = JSON.stringify(routeJsonLd, null, 2)
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
       html = html.replace(
         /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
         () => `<script type="application/ld+json">\n${serializedLd}\n    </script>`
       );
     }
 
-    const outFile = path.join(DIST_DIR, `${route.path.replace(/^\/+/, '')}.html`);
+    const outFile = path.resolve(DIST_DIR, `${route.path.replace(/^\/+/, '')}.html`);
+    if (!outFile.startsWith(DIST_DIR + path.sep)) {
+      throw new Error(`Unsafe SEO output path outside dist/: ${route.path}`);
+    }
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, html, 'utf-8');
   }

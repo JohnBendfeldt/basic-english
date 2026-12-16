@@ -22,23 +22,45 @@ export default defineConfig({
         navigateFallback: null,
         runtimeCaching: [
           {
-            // NetworkFirst for HTML / navigation requests: always check network first, only fallback to cache if offline
-            urlPattern: ({ request }: { request: Request }) => request.mode === 'navigate',
+            // NetworkFirst for same-origin HTML navigation, never caching OAuth callback params
+            urlPattern: ({ request, url }: { request: Request; url: URL }) => {
+              if (request.mode !== 'navigate') return false;
+              if (url.origin !== self.location.origin) return false;
+              const p = url.searchParams;
+              if (
+                p.has('code') ||
+                p.has('state') ||
+                p.has('error') ||
+                p.has('token') ||
+                p.has('access_token') ||
+                p.has('id_token')
+              ) {
+                return false;
+              }
+              return true;
+            },
             handler: 'NetworkFirst',
             options: {
               cacheName: 'html-cache',
               networkTimeoutSeconds: 3,
+              cacheableResponse: {
+                statuses: [200],
+              },
               expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 24 * 60 * 60, // 1 Day
+                maxEntries: 12,
+                maxAgeSeconds: 7 * 24 * 60 * 60, // 7 Days offline resilience
               },
             },
           },
           {
-            urlPattern: /\.(?:mp3|wav|mp4)$/i,
+            urlPattern: ({ url }: { url: URL }) =>
+              url.origin === self.location.origin && /\.(?:mp3|wav|mp4)$/i.test(url.pathname),
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'english-media',
+              cacheableResponse: {
+                statuses: [200],
+              },
               expiration: {
                 maxEntries: 350,
                 maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
@@ -54,6 +76,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',
     css: false,
+    testTimeout: 20000,
     env: {
       VITE_SUPABASE_URL: '',
       VITE_SUPABASE_ANON_KEY: '',

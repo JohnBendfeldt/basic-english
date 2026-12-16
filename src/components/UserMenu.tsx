@@ -122,7 +122,27 @@ export const UserMenu: React.FC<UserMenuProps> = ({ onNavigate, initialUser = nu
     setCurrentUser(null);
   };
 
-  const provider = currentUser?.app_metadata?.provider;
+  const resolveActiveProvider = (user: any): 'azure' | 'github' | 'google' | 'email' | 'account' => {
+    if (!user) return 'account';
+    if (Array.isArray(user.identities) && user.identities.length > 0) {
+      const sorted = [...user.identities].sort((a, b) => {
+        const timeA = new Date(a.last_sign_in_at || a.updated_at || a.created_at || 0).getTime();
+        const timeB = new Date(b.last_sign_in_at || b.updated_at || b.created_at || 0).getTime();
+        return timeB - timeA;
+      });
+      const latestProvider = sorted[0]?.provider;
+      if (latestProvider === 'azure' || latestProvider === 'github' || latestProvider === 'google' || latestProvider === 'email') {
+        return latestProvider;
+      }
+    }
+    const appProvider = user?.app_metadata?.provider;
+    if (appProvider === 'azure' || appProvider === 'github' || appProvider === 'google' || appProvider === 'email') {
+      return appProvider;
+    }
+    return 'account';
+  };
+
+  const provider = resolveActiveProvider(currentUser);
   const displayName = currentUser?.user_metadata?.full_name || currentUser?.email?.split('@')[0] || 'User';
   const avatarUrl = isSafeHttpsUrl(currentUser?.user_metadata?.avatar_url)
     ? currentUser.user_metadata.avatar_url
@@ -213,6 +233,18 @@ export const UserMenu: React.FC<UserMenuProps> = ({ onNavigate, initialUser = nu
               >
                 <FaGlobe aria-hidden="true" />
                 <span>15+ Languages Hub</span>
+              </a>
+
+              <a
+                href="https://basiclanguage.school/learn/en/grammar"
+                target="_blank"
+                rel="noopener noreferrer"
+                role="menuitem"
+                className="dropdown-item"
+                onClick={() => setMenuOpen(false)}
+              >
+                <FaGlobe aria-hidden="true" />
+                <span>English Grammar (Hub)</span>
               </a>
 
               <a

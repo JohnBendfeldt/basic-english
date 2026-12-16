@@ -9,6 +9,7 @@ import UserMenu from './components/UserMenu';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
 import englishData from './data/englishData';
+import ErrorBoundary from './components/ErrorBoundary';
 import { initVoices, cancelAllSpeech } from './utils/speech';
 import { scrollToTop } from './utils/useModalAccessibility';
 
@@ -254,6 +255,7 @@ const App: React.FC = () => {
   };
 
   return (
+    <ErrorBoundary>
     <div className="app">
       <a
         href="#main-content"
@@ -397,6 +399,33 @@ const App: React.FC = () => {
           </a>{' '}
           ·{' '}
           <a
+            href="https://basiclanguage.school/learn/en/grammar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-link"
+          >
+            English Grammar
+          </a>{' '}
+          ·{' '}
+          <a
+            href="https://basicfrench.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-link"
+          >
+            Basic French
+          </a>{' '}
+          ·{' '}
+          <a
+            href="https://basicrussian.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-link"
+          >
+            Basic Russian
+          </a>{' '}
+          ·{' '}
+          <a
             href="/privacy"
             className="footer-link"
             onClick={(e) => {
@@ -429,6 +458,7 @@ const App: React.FC = () => {
         </p>
       </footer>
     </div>
+    </ErrorBoundary>
   );
 };
 
