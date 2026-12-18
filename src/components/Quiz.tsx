@@ -1441,6 +1441,20 @@ const Quiz: React.FC<QuizProps> = ({ data }) => {
           return true;
         }
 
+        // Natural spoken clock-time equivalents (e.g. "two forty five" <=> "quarter to three")
+        const timeGroups: string[][] = [
+          ['two oclock', "two o'clock", 'two sharp', 'two', '2 00', '200'],
+          ['half past two', 'two thirty', '2 30', '230'],
+          ['quarter to three', 'a quarter to three', 'two forty five', 'two forty-five', '2 45', '245'],
+        ];
+        for (const group of timeGroups) {
+          const isUserTime = group.some(p => normalizeEnglishPhrase(p) === u);
+          const isTargetTime = group.some(p => normalizeEnglishPhrase(p) === t);
+          if (isUserTime && isTargetTime) {
+            return true;
+          }
+        }
+
         return false;
       };
 
@@ -2026,18 +2040,14 @@ const Quiz: React.FC<QuizProps> = ({ data }) => {
         ) : currentQuestion.isAudioMode ? null : (
           <div className="quiz-prompt">
             <span id="quiz-question-prompt" className="quiz-prompt-text">{renderClozeText(currentQuestion.prompt)}</span>
-            {currentQuestion.type !== 'alphabet' && currentQuestion.target && !currentQuestion.isAudioMode && (
-              <PronunciationButton 
-                text={currentQuestion.target}
-                className="quiz-prompt-audio margin-left"
-                audioCategory={getAudioCategory(currentQuestion.type)}
-              />
-            )}
           </div>
         )}
 
-        {/* Dedicated Audio Controller for Audio Mode or Spoken English Prompts */}
-        {(currentQuestion.isAudioMode || currentQuestion.audioText || currentQuestion.target) && (
+        {/* Dedicated Audio Controller ONLY for Audio Dictation or prompts where the English words are already shown */}
+        {(currentQuestion.isAudioMode ||
+          currentQuestion.badge === '🔢 Digits' ||
+          currentQuestion.badge === '⏰ Time & Digits') &&
+          (currentQuestion.audioText || currentQuestion.target) && (
           <div className={`quiz-audio-controller ${currentQuestion.isAudioMode ? 'hero-audio' : ''}`} role="toolbar" aria-label="Audio controls">
             <button
               type="button"
