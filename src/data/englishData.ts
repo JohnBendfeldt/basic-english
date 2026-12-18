@@ -59,7 +59,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/dʒiː/ & /ɡ/',
     example: 'as in Good, Giraffe',
     word: 'Good',
-    meaning: 'Adjective: Positive, fine, nice',
+    meaning: 'Nice, well, or fine',
     icon: '👍'
   },
   {
@@ -67,7 +67,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/eɪtʃ/',
     example: 'as in House, Hello',
     word: 'House',
-    meaning: 'Noun: A building where people live',
+    meaning: 'A home where people live',
     icon: '🏠'
   },
   {
@@ -75,7 +75,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/aɪ/ & /ɪ/',
     example: 'as in Ice, Igloo',
     word: 'Ice',
-    meaning: 'Noun: Frozen solid water',
+    meaning: 'Very cold frozen water',
     icon: '🧊'
   },
   {
@@ -83,7 +83,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/dʒeɪ/',
     example: 'as in Juice, Job',
     word: 'Juice',
-    meaning: 'Noun: Drink made from fruit',
+    meaning: 'Sweet drink made from fruit',
     icon: '🧃'
   },
   {
@@ -91,7 +91,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/keɪ/',
     example: 'as in Key, Kitchen',
     word: 'Key',
-    meaning: 'Noun: Metal tool to open doors',
+    meaning: 'Small tool that opens a door',
     icon: '🔑'
   },
   {
@@ -99,7 +99,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/ɛl/',
     example: 'as in Light, Love',
     word: 'Light',
-    meaning: 'Noun: Brightness from sun or lamp',
+    meaning: 'What lets you see (sun or lamp)',
     icon: '💡'
   },
   {
@@ -107,7 +107,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/ɛm/',
     example: 'as in Mother, Milk',
     word: 'Milk',
-    meaning: 'Noun: White dairy drink',
+    meaning: 'White drink from cows',
     icon: '🥛'
   },
   {
@@ -115,7 +115,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/ɛn/',
     example: 'as in Name, Night',
     word: 'Name',
-    meaning: 'Noun: What a person is called',
+    meaning: 'What a person is called',
     icon: '🏷️'
   },
   {
@@ -123,7 +123,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/oʊ/ & /ɒ/',
     example: 'as in Open, Octopus',
     word: 'Orange',
-    meaning: 'Noun: Round citrus fruit and color',
+    meaning: 'Sweet round fruit (also a color)',
     icon: '🍊'
   },
   {
@@ -131,7 +131,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/piː/',
     example: 'as in Please, Pen',
     word: 'Pen',
-    meaning: 'Noun: Writing tool with ink',
+    meaning: 'Tool used to write with ink',
     icon: '🖊️'
   },
   {
@@ -139,7 +139,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/kjuː/',
     example: 'as in Quiet, Question',
     word: 'Quiet',
-    meaning: 'Adjective: Making very little sound',
+    meaning: 'Soft, calm, with little noise',
     icon: '🤫'
   },
   {
@@ -147,7 +147,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/ɑːr/',
     example: 'as in Rain, Road',
     word: 'Road',
-    meaning: 'Noun: Street or path for cars to drive on',
+    meaning: 'Street where cars drive',
     icon: '🛣️'
   },
   {
@@ -155,7 +155,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/ɛs/',
     example: 'as in School, Sun',
     word: 'School',
-    meaning: 'Noun: A place of learning',
+    meaning: 'Place where students learn',
     icon: '🏫'
   },
   {
@@ -163,7 +163,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/tiː/',
     example: 'as in Time, Tea',
     word: 'Tea',
-    meaning: 'Noun: Hot herbal or leaf drink',
+    meaning: 'Hot or iced drink made from leaves',
     icon: '🍵'
   },
   {
@@ -171,7 +171,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/juː/ & /ʌ/',
     example: 'as in Uniform, Umbrella',
     word: 'Umbrella',
-    meaning: 'Noun: Shield used against rain',
+    meaning: 'Keeps you dry in the rain',
     icon: '☂️'
   },
   {
@@ -179,7 +179,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/viː/',
     example: 'as in Voice, Vacation',
     word: 'Voice',
-    meaning: 'Noun: Sound made when speaking',
+    meaning: 'Sound you make when you speak',
     icon: '🗣️'
   },
   {
@@ -187,7 +187,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/ˈdʌbəl.juː/',
     example: 'as in Water, Window',
     word: 'Water',
-    meaning: 'Noun: Essential clear liquid',
+    meaning: 'Clear drink from rain, rivers, or taps',
     icon: '💧'
   },
   {
@@ -195,7 +195,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/ɛks/',
     example: 'as in X-ray, Box',
     word: 'X-ray',
-    meaning: 'Noun: Medical picture of bones',
+    meaning: 'Doctor photo that shows bones',
     icon: '🩻'
   },
   {
@@ -203,7 +203,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/waɪ/',
     example: 'as in Yes, Yellow',
     word: 'Yellow',
-    meaning: 'Adjective: Color of the sun',
+    meaning: 'Bright color of the sun',
     icon: '💛'
   },
   {
@@ -211,7 +211,7 @@ const alphabet: AlphabetItem[] = [
     pronunciation: '/zɛd/ or /ziː/',
     example: 'as in Zoo, Zero',
     word: 'Zero',
-    meaning: 'Noun: The number 0',
+    meaning: 'The number 0 (nothing)',
     icon: '0️⃣'
   }
 ];
@@ -221,61 +221,61 @@ const basicPhrases: PhraseItem[] = [
   // Greetings & Introductions
   {
     phrase: 'Hello',
-    meaning: 'Universal friendly greeting (any time of day)',
+    meaning: 'Friendly greeting any time of day',
     pronunciation: '/həˈloʊ/ (heh-LOH)',
     icon: '👋'
   },
   {
     phrase: 'Good morning',
-    meaning: 'Polite greeting used from dawn until 12:00 PM',
+    meaning: 'Friendly hello in the morning (before 12:00 PM)',
     pronunciation: '/ɡʊd ˈmɔːrnɪŋ/ (good MOR-ning)',
     icon: '🌅'
   },
   {
     phrase: 'Good afternoon',
-    meaning: 'Greeting used between 12:00 PM and evening',
+    meaning: 'Friendly hello after 12:00 PM',
     pronunciation: '/ɡʊd ˌæftərˈnuːn/ (good af-ter-NOON)',
     icon: '☀️'
   },
   {
     phrase: 'Good evening',
-    meaning: 'Polite greeting used after 6:00 PM',
+    meaning: 'Friendly hello in the evening (after 6:00 PM)',
     pronunciation: '/ɡʊd ˈiːvnɪŋ/ (good EEV-ning)',
     icon: '🌆'
   },
   {
     phrase: 'How are you?',
-    meaning: 'Common inquiry about someone\'s well-being',
+    meaning: 'Friendly question: Are you doing well?',
     pronunciation: '/haʊ ɑːr juː/ (how ar yoo)',
     icon: '😊'
   },
   {
     phrase: 'Nice to meet you',
-    meaning: 'Polite phrase said when meeting someone for the first time',
+    meaning: 'Said when meeting someone for the first time',
     pronunciation: '/naɪs tuː miːt juː/ (nys to meet yoo)',
     icon: '🤝'
   },
   {
     phrase: 'What is your name?',
-    meaning: 'Polite question to ask someone their name',
+    meaning: 'Asking someone for their name',
     pronunciation: '/wʌt ɪz jʊər neɪm/ (wuht iz yor naym)',
     icon: '❓'
   },
   {
     phrase: 'My name is...',
-    meaning: 'Standard way to introduce yourself',
+    meaning: 'Telling someone your name',
     pronunciation: '/maɪ neɪm ɪz/ (my naym iz)',
     icon: '🏷️'
   },
   {
     phrase: 'Goodbye',
-    meaning: 'Standard farewell phrase',
+    meaning: 'Said when leaving someone',
     pronunciation: '/ɡʊdˈbaɪ/ (good-BY)',
     icon: '👋'
   },
   {
     phrase: 'Have a great day',
-    meaning: 'Warm, friendly closing remark',
+    meaning: 'Friendly wish when saying goodbye',
     pronunciation: '/hæv ə ɡreɪt deɪ/ (hav a grayt day)',
     icon: '🌟'
   },
@@ -283,43 +283,43 @@ const basicPhrases: PhraseItem[] = [
   // Polite Essentials
   {
     phrase: 'Please',
-    meaning: 'Essential courtesy word when asking for anything',
+    meaning: 'Polite word used when asking for something',
     pronunciation: '/pliːz/ (pleez)',
     icon: '🙏'
   },
   {
     phrase: 'Thank you very much',
-    meaning: 'Expressing sincere gratitude',
+    meaning: 'Saying a big thanks to someone',
     pronunciation: '/θæŋk juː ˈvɛri mʌtʃ/ (thank yoo veh-ree much)',
     icon: '💖'
   },
   {
     phrase: 'You are welcome',
-    meaning: 'Standard polite reply to thank you',
+    meaning: 'Polite reply after someone says thank you',
     pronunciation: '/juː ɑːr ˈwɛlkəm/ (yoo ar WEL-kum)',
     icon: '🤗'
   },
   {
     phrase: 'Excuse me',
-    meaning: 'Getting attention politely or stepping past someone',
+    meaning: 'Polite way to get attention or pass by',
     pronunciation: '/ɪkˈskjuːz miː/ (ik-SKYOOZ mee)',
     icon: '🙋'
   },
   {
     phrase: 'I am sorry',
-    meaning: 'Apologizing for an error or bump',
+    meaning: 'Saying you made a mistake or bumped into someone',
     pronunciation: '/aɪ æm ˈsɒri/ (eye am SAH-ree)',
     icon: '🙇'
   },
   {
     phrase: 'Yes',
-    meaning: 'Affirmative response',
+    meaning: 'Agreeing (opposite of no)',
     pronunciation: '/jɛs/ (yes)',
     icon: '✅'
   },
   {
     phrase: 'No',
-    meaning: 'Negative response',
+    meaning: 'Saying not right or refusing (opposite of yes)',
     pronunciation: '/noʊ/ (noh)',
     icon: '❌'
   },
@@ -327,25 +327,25 @@ const basicPhrases: PhraseItem[] = [
   // Travel & Directions
   {
     phrase: 'Where is the restroom?',
-    meaning: 'Asking where the toilet or bathroom is located',
+    meaning: 'Asking where the bathroom or toilet is',
     pronunciation: '/wɛər ɪz ðə ˈrɛstruːm/ (wear iz the REST-room)',
     icon: '🚻'
   },
   {
     phrase: 'Where is the bus stop?',
-    meaning: 'Asking for public transit location',
+    meaning: 'Asking where to catch the bus',
     pronunciation: '/wɛər ɪz ðə bʌs stɒp/ (wear iz the bus stop)',
     icon: '🚏'
   },
   {
     phrase: 'How do I get to the airport?',
-    meaning: 'Asking for directions to the airport',
+    meaning: 'Asking the way to the airport',
     pronunciation: '/haʊ duː aɪ ɡɛt tuː ði ˈɛərpɔːrt/ (how doo eye get to the AIR-port)',
     icon: '✈️'
   },
   {
     phrase: 'Is it far from here?',
-    meaning: 'Inquiring about walking or travel distance',
+    meaning: 'Asking if a place is a long way away',
     pronunciation: '/ɪz ɪt fɑːr frʌm hɪər/ (iz it far from heer)',
     icon: '🗺️'
   },
@@ -353,25 +353,25 @@ const basicPhrases: PhraseItem[] = [
   // Dining & Ordering
   {
     phrase: 'Can I have the check, please?',
-    meaning: 'Asking the server for the restaurant bill',
+    meaning: 'Asking for the bill at a restaurant',
     pronunciation: '/kæn aɪ hæv ðə tʃɛk pliːz/ (kan eye hav the chek pleez)',
     icon: '🧾'
   },
   {
     phrase: 'I would like a coffee, please',
-    meaning: 'Ordering a beverage politely at a café',
+    meaning: 'Ordering a coffee at a café',
     pronunciation: '/aɪ wʊd laɪk ə ˈkɒfi pliːz/ (eye wood lyk a KAW-fee pleez)',
     icon: '☕'
   },
   {
     phrase: 'A bottle of water, please',
-    meaning: 'Ordering drinking water',
+    meaning: 'Ordering a bottle of drinking water',
     pronunciation: '/ə ˈbɒtəl ʌv ˈwɔːtər pliːz/ (a BAH-tul uv WAH-ter pleez)',
     icon: '💧'
   },
   {
     phrase: 'How much does this cost?',
-    meaning: 'Asking the price of an item in a store',
+    meaning: 'Asking the price of something in a shop',
     pronunciation: '/haʊ mʌtʃ dʌz ðɪs kɒst/ (how much duz this kawst)',
     icon: '🏷️'
   },
@@ -379,31 +379,31 @@ const basicPhrases: PhraseItem[] = [
   // Communication & Assistance
   {
     phrase: 'Do you speak English?',
-    meaning: 'Asking if the other person knows English',
+    meaning: 'Asking if someone knows English',
     pronunciation: '/duː juː spiːk ˈɪŋɡlɪʃ/ (doo yoo speek ING-glish)',
     icon: '🗣️'
   },
   {
     phrase: 'Could you speak slower, please?',
-    meaning: 'Polite request when someone speaks too quickly',
+    meaning: 'Asking someone to talk more slowly',
     pronunciation: '/kʊd juː spiːk ˈsloʊər pliːz/ (kood yoo speek SLOH-er pleez)',
     icon: '🐢'
   },
   {
     phrase: 'I do not understand',
-    meaning: 'Expressing that you need clarification',
+    meaning: 'Saying that something is not clear to you',
     pronunciation: '/aɪ duː nɒt ˌʌndərˈstænd/ (eye doo not un-der-STAND)',
     icon: '🤔'
   },
   {
     phrase: 'Could you repeat that, please?',
-    meaning: 'Asking someone to say something again',
+    meaning: 'Asking someone to say it one more time',
     pronunciation: '/kʊd juː rɪˈpiːt ðæt pliːz/ (kood yoo ree-PEET that pleez)',
     icon: '🔁'
   },
   {
     phrase: 'Can you help me?',
-    meaning: 'Asking for assistance or support',
+    meaning: 'Asking someone to help you',
     pronunciation: '/kæn juː hɛlp miː/ (kan yoo help mee)',
     icon: '🆘'
   }
@@ -411,9 +411,9 @@ const basicPhrases: PhraseItem[] = [
 
 // English numbers & time
 const numbers: PhraseItem[] = [
-  { phrase: 'Zero', meaning: '0 - The starting number', pronunciation: '/ˈzɪəroʊ/ (ZEE-roh)', icon: '0️⃣' },
-  { phrase: 'One', meaning: '1 - Single unit', pronunciation: '/wʌn/ (wun)', icon: '1️⃣' },
-  { phrase: 'Two', meaning: '2 - A pair', pronunciation: '/tuː/ (too)', icon: '2️⃣' },
+  { phrase: 'Zero', meaning: '0', pronunciation: '/ˈzɪəroʊ/ (ZEE-roh)', icon: '0️⃣' },
+  { phrase: 'One', meaning: '1', pronunciation: '/wʌn/ (wun)', icon: '1️⃣' },
+  { phrase: 'Two', meaning: '2', pronunciation: '/tuː/ (too)', icon: '2️⃣' },
   { phrase: 'Three', meaning: '3', pronunciation: '/θriː/ (three)', icon: '3️⃣' },
   { phrase: 'Four', meaning: '4', pronunciation: '/fɔːr/ (for)', icon: '4️⃣' },
   { phrase: 'Five', meaning: '5', pronunciation: '/faɪv/ (fyv)', icon: '5️⃣' },
@@ -441,59 +441,59 @@ const numbers: PhraseItem[] = [
   { phrase: 'Ninety', meaning: '90', pronunciation: '/ˈnaɪnti/ (NYN-tee)', icon: '9️⃣0️⃣' },
   { phrase: 'One hundred', meaning: '100', pronunciation: '/wʌn ˈhʌndrəd/ (wun HUN-dred)', icon: '💯' },
   { phrase: 'One thousand', meaning: '1,000', pronunciation: '/wʌn ˈθaʊzənd/ (wun THOW-zund)', icon: '🔢' },
-  { phrase: 'What time is it?', meaning: 'Asking for the current time', pronunciation: '/wʌt taɪm ɪz ɪt/ (wuht tym iz it)', icon: '⏰' },
-  { phrase: 'Two o\'clock', meaning: '2:00 sharp', pronunciation: '/tuː əˈklɒk/ (too uh-KLOK)', icon: '🕑' },
-  { phrase: 'Half past two', meaning: '2:30 (30 minutes past 2)', pronunciation: '/hæf pæst tuː/ (haf past too)', icon: '🕝' },
-  { phrase: 'Quarter to three', meaning: '2:45 (15 minutes until 3)', pronunciation: '/ˈkwɔːrtər tuː θriː/ (KWOR-ter to three)', icon: '🕒' }
+  { phrase: 'What time is it?', meaning: 'Asking what the time is now', pronunciation: '/wʌt taɪm ɪz ɪt/ (wuht tym iz it)', icon: '⏰' },
+  { phrase: 'Two o\'clock', meaning: '2:00 (two sharp)', pronunciation: '/tuː əˈklɒk/ (too uh-KLOK)', icon: '🕑' },
+  { phrase: 'Half past two', meaning: '2:30 (two thirty)', pronunciation: '/hæf pæst tuː/ (haf past too)', icon: '🕝' },
+  { phrase: 'Quarter to three', meaning: '2:45 (two forty-five)', pronunciation: '/ˈkwɔːrtər tuː θriː/ (KWOR-ter to three)', icon: '🕒' }
 ];
 
 // High-frequency core vocabulary (Oxford 3000 beginner selection)
 const commonWords: PhraseItem[] = [
   // Food & Drink
-  { phrase: 'Water', meaning: 'Essential drink for life', pronunciation: '/ˈwɔːtər/ (WAH-ter)', icon: '💧' },
-  { phrase: 'Bread', meaning: 'Baked staple food', pronunciation: '/brɛd/ (bred)', icon: '🍞' },
-  { phrase: 'Coffee', meaning: 'Popular brewed morning beverage', pronunciation: '/ˈkɒfi/ (KAW-fee)', icon: '☕' },
-  { phrase: 'Tea', meaning: 'Hot or iced herbal/leaf infusion', pronunciation: '/tiː/ (tee)', icon: '🍵' },
-  { phrase: 'Food', meaning: 'Nourishment to eat', pronunciation: '/fuːd/ (food)', icon: '🍲' },
-  { phrase: 'Breakfast', meaning: 'First meal of the day', pronunciation: '/ˈbrɛkfəst/ (BREK-fust)', icon: '🍳' },
-  { phrase: 'Lunch', meaning: 'Midday meal', pronunciation: '/lʌntʃ/ (lunch)', icon: '🥪' },
-  { phrase: 'Dinner', meaning: 'Evening meal', pronunciation: '/ˈdɪnər/ (DIN-er)', icon: '🍽️' },
-  { phrase: 'Restaurant', meaning: 'Place to buy and eat meals', pronunciation: '/ˈrɛstərɒnt/ (RES-tuh-rahnt)', icon: '🍴' },
+  { phrase: 'Water', meaning: 'Clear drink you need every day', pronunciation: '/ˈwɔːtər/ (WAH-ter)', icon: '💧' },
+  { phrase: 'Bread', meaning: 'Baked food for toast or sandwiches', pronunciation: '/brɛd/ (bred)', icon: '🍞' },
+  { phrase: 'Coffee', meaning: 'Hot dark morning drink', pronunciation: '/ˈkɒfi/ (KAW-fee)', icon: '☕' },
+  { phrase: 'Tea', meaning: 'Hot or iced drink made from leaves', pronunciation: '/tiː/ (tee)', icon: '🍵' },
+  { phrase: 'Food', meaning: 'Things you eat', pronunciation: '/fuːd/ (food)', icon: '🍲' },
+  { phrase: 'Breakfast', meaning: 'Morning meal (first meal of the day)', pronunciation: '/ˈbrɛkfəst/ (BREK-fust)', icon: '🍳' },
+  { phrase: 'Lunch', meaning: 'Midday meal (around noon)', pronunciation: '/lʌntʃ/ (lunch)', icon: '🥪' },
+  { phrase: 'Dinner', meaning: 'Evening meal (at night)', pronunciation: '/ˈdɪnər/ (DIN-er)', icon: '🍽️' },
+  { phrase: 'Restaurant', meaning: 'Place where you sit and eat meals', pronunciation: '/ˈrɛstərɒnt/ (RES-tuh-rahnt)', icon: '🍴' },
 
   // Places & Travel
-  { phrase: 'Airport', meaning: 'Hub for airplanes and flights', pronunciation: '/ˈɛərpɔːrt/ (AIR-port)', icon: '✈️' },
-  { phrase: 'Hotel', meaning: 'Place with rooms for travelers', pronunciation: '/hoʊˈtɛl/ (hoh-TEL)', icon: '🏨' },
-  { phrase: 'Station', meaning: 'Stop for trains, metro, or buses', pronunciation: '/ˈsteɪʃən/ (STAY-shun)', icon: '🚉' },
-  { phrase: 'Hospital', meaning: 'Medical center for illness/injury', pronunciation: '/ˈhɒspɪtəl/ (HAHS-pi-tul)', icon: '🏥' },
-  { phrase: 'Pharmacy', meaning: 'Store for medicine and prescriptions', pronunciation: '/ˈfɑːrməsi/ (FAR-muh-see)', icon: '💊' },
-  { phrase: 'Supermarket', meaning: 'Large grocery store', pronunciation: '/ˈsuːpərˌmɑːrkɪt/ (SOO-per-mar-kit)', icon: '🛒' },
-  { phrase: 'Bank', meaning: 'Financial institution for money', pronunciation: '/bæŋk/ (bank)', icon: '🏦' },
-  { phrase: 'City', meaning: 'Large populated urban area', pronunciation: '/ˈsɪti/ (SIT-ee)', icon: '🏙️' },
+  { phrase: 'Airport', meaning: 'Place where airplanes take off and land', pronunciation: '/ˈɛərpɔːrt/ (AIR-port)', icon: '✈️' },
+  { phrase: 'Hotel', meaning: 'Place with rooms where travelers sleep', pronunciation: '/hoʊˈtɛl/ (hoh-TEL)', icon: '🏨' },
+  { phrase: 'Station', meaning: 'Place where trains or buses stop', pronunciation: '/ˈsteɪʃən/ (STAY-shun)', icon: '🚉' },
+  { phrase: 'Hospital', meaning: 'Place where doctors help sick people', pronunciation: '/ˈhɒspɪtəl/ (HAHS-pi-tul)', icon: '🏥' },
+  { phrase: 'Pharmacy', meaning: 'Shop where you buy medicine', pronunciation: '/ˈfɑːrməsi/ (FAR-muh-see)', icon: '💊' },
+  { phrase: 'Supermarket', meaning: 'Big store where you buy food', pronunciation: '/ˈsuːpərˌmɑːrkɪt/ (SOO-per-mar-kit)', icon: '🛒' },
+  { phrase: 'Bank', meaning: 'Place where people keep or get money', pronunciation: '/bæŋk/ (bank)', icon: '🏦' },
+  { phrase: 'City', meaning: 'Big town with many streets and people', pronunciation: '/ˈsɪti/ (SIT-ee)', icon: '🏙️' },
 
   // People & Family
-  { phrase: 'Family', meaning: 'Parents, children, and relatives', pronunciation: '/ˈfæməli/ (FAM-uh-lee)', icon: '👨‍👩‍👧' },
-  { phrase: 'Friend', meaning: 'A close companion you care about', pronunciation: '/frɛnd/ (frend)', icon: '🤝' },
-  { phrase: 'Mother', meaning: 'Female parent', pronunciation: '/ˈmʌðər/ (MUH-ther)', icon: '👩' },
-  { phrase: 'Father', meaning: 'Male parent', pronunciation: '/ˈfɑːðər/ (FAH-ther)', icon: '👨' },
-  { phrase: 'Child', meaning: 'Young person (plural: children)', pronunciation: '/tʃaɪld/ (chyld)', icon: '🧒' },
-  { phrase: 'Teacher', meaning: 'Instructor at school', pronunciation: '/ˈtiːtʃər/ (TEE-cher)', icon: '🧑‍🏫' },
-  { phrase: 'Student', meaning: 'A learner taking classes', pronunciation: '/ˈstuːdənt/ (STOO-dent)', icon: '🎒' },
+  { phrase: 'Family', meaning: 'Parents, children, and close relatives', pronunciation: '/ˈfæməli/ (FAM-uh-lee)', icon: '👨‍👩‍👧' },
+  { phrase: 'Friend', meaning: 'Person you like and spend time with', pronunciation: '/frɛnd/ (frend)', icon: '🤝' },
+  { phrase: 'Mother', meaning: 'Mom (female parent)', pronunciation: '/ˈmʌðər/ (MUH-ther)', icon: '👩' },
+  { phrase: 'Father', meaning: 'Dad (male parent)', pronunciation: '/ˈfɑːðər/ (FAH-ther)', icon: '👨' },
+  { phrase: 'Child', meaning: 'Young boy or girl (plural: children)', pronunciation: '/tʃaɪld/ (chyld)', icon: '🧒' },
+  { phrase: 'Teacher', meaning: 'Person who teaches at a school', pronunciation: '/ˈtiːtʃər/ (TEE-cher)', icon: '🧑‍🏫' },
+  { phrase: 'Student', meaning: 'Person who is learning in school', pronunciation: '/ˈstuːdənt/ (STOO-dent)', icon: '🎒' },
 
   // Objects & Everyday Essentials
-  { phrase: 'Money', meaning: 'Currency used to purchase goods', pronunciation: '/ˈmʌni/ (MUN-ee)', icon: '💵' },
-  { phrase: 'Ticket', meaning: 'Pass for transit, cinema, or events', pronunciation: '/ˈtɪkɪt/ (TIK-it)', icon: '🎟️' },
-  { phrase: 'Passport', meaning: 'Official travel identification document', pronunciation: '/ˈpæspɔːrt/ (PASS-port)', icon: '🛂' },
-  { phrase: 'Phone', meaning: 'Mobile smartphone', pronunciation: '/foʊn/ (fohn)', icon: '📱' },
-  { phrase: 'Computer', meaning: 'Electronic machine for work/browsing', pronunciation: '/kəmˈpjuːtər/ (kum-PYOO-ter)', icon: '💻' },
-  { phrase: 'Book', meaning: 'Printed literature or study material', pronunciation: '/bʊk/ (book)', icon: '📖' },
+  { phrase: 'Money', meaning: 'Cash or coins used to buy things', pronunciation: '/ˈmʌni/ (MUN-ee)', icon: '💵' },
+  { phrase: 'Ticket', meaning: 'Pass to ride a train, bus, or see a show', pronunciation: '/ˈtɪkɪt/ (TIK-it)', icon: '🎟️' },
+  { phrase: 'Passport', meaning: 'Travel ID book for crossing borders', pronunciation: '/ˈpæspɔːrt/ (PASS-port)', icon: '🛂' },
+  { phrase: 'Phone', meaning: 'Device for calling and texting', pronunciation: '/foʊn/ (fohn)', icon: '📱' },
+  { phrase: 'Computer', meaning: 'Laptop or desktop screen for work', pronunciation: '/kəmˈpjuːtər/ (kum-PYOO-ter)', icon: '💻' },
+  { phrase: 'Book', meaning: 'Pages bound together to read', pronunciation: '/bʊk/ (book)', icon: '📖' },
 
   // Core Verbs / Actions
-  { phrase: 'To learn', meaning: 'Verb: Gain knowledge or skill', pronunciation: '/tuː lɜːrn/ (to lern)', icon: '🧠' },
-  { phrase: 'To speak', meaning: 'Verb: Say words, communicate in a language', pronunciation: '/tuː spiːk/ (to speek)', icon: '💬' },
-  { phrase: 'To eat', meaning: 'Verb: Consume food', pronunciation: '/tuː iːt/ (to eet)', icon: '🍴' },
-  { phrase: 'To drink', meaning: 'Verb: Swallow liquids', pronunciation: '/tuː drɪŋk/ (to drink)', icon: '🥤' },
-  { phrase: 'To go', meaning: 'Verb: Move or travel somewhere', pronunciation: '/tuː ɡoʊ/ (to goh)', icon: '🚶' },
-  { phrase: 'To understand', meaning: 'Verb: Grasp the meaning', pronunciation: '/tuː ˌʌndərˈstænd/ (to un-der-STAND)', icon: '💡' }
+  { phrase: 'To learn', meaning: 'Action: Study and pick up a new skill', pronunciation: '/tuː lɜːrn/ (to lern)', icon: '🧠' },
+  { phrase: 'To speak', meaning: 'Action: Talk or say words out loud', pronunciation: '/tuː spiːk/ (to speek)', icon: '💬' },
+  { phrase: 'To eat', meaning: 'Action: Have food for a meal', pronunciation: '/tuː iːt/ (to eet)', icon: '🍴' },
+  { phrase: 'To drink', meaning: 'Action: Have water, tea, or coffee', pronunciation: '/tuː drɪŋk/ (to drink)', icon: '🥤' },
+  { phrase: 'To go', meaning: 'Action: Move or travel to a place', pronunciation: '/tuː ɡoʊ/ (to goh)', icon: '🚶' },
+  { phrase: 'To understand', meaning: 'Action: Know what something means', pronunciation: '/tuː ˌʌndərˈstænd/ (to un-der-STAND)', icon: '💡' }
 ];
 
 export const englishData: AppData = {

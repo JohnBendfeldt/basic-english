@@ -18,7 +18,7 @@ describe('Quiz Deep Interactions - Dialogues, Audio Speed Controls, Enter Key, M
   });
 
   it('plays normal and 0.7x slow audio in Quiz audio toolbar and celebrates Word Mastered (3/3)', async () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0.99);
+    vi.spyOn(Math, 'random').mockReturnValue(0.01);
     const speakSpy = vi.spyOn(speechMod, 'speak').mockImplementation((_t, _l, _id, onEnd) => {
       if (onEnd) onEnd();
     });
@@ -44,18 +44,18 @@ describe('Quiz Deep Interactions - Dialogues, Audio Speed Controls, Enter Key, M
 
     const playBtn = await screen.findByRole('button', { name: 'Play audio' });
     const slowBtn = screen.getByRole('button', { name: 'Play audio slowly at 0.7x speed' });
+    await waitFor(() => expect(speakSpy).toHaveBeenCalled());
+    speakSpy.mockClear();
+
     fireEvent.click(playBtn);
     fireEvent.click(slowBtn);
     expect(speakSpy).toHaveBeenCalledTimes(2);
+    expect(speakSpy.mock.calls[0][5]).toMatchObject({ rate: 0.92 });
     expect(speakSpy.mock.calls[1][5]).toMatchObject({ rate: 0.72 });
 
     // Answer correctly via Enter key and verify Word Mastered banner
     const input = screen.getByPlaceholderText('Your answer here...') as HTMLInputElement;
-    // Determine expected answer depending on selected direction
-    const promptText = document.querySelector('.quiz-prompt-text')?.textContent || '';
-    const answerToType = promptText.includes('Water') ? 'Water' : 'Water';
-
-    fireEvent.change(input, { target: { value: answerToType } });
+    fireEvent.change(input, { target: { value: 'Water' } });
     fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
 
     expect(await screen.findByText('Correct!')).toBeInTheDocument();
@@ -142,5 +142,53 @@ describe('Quiz Deep Interactions - Dialogues, Audio Speed Controls, Enter Key, M
 
     fireEvent.click(screen.getByRole('button', { name: 'Start Next Quiz (10 Qs)' }));
     await waitFor(() => expect(screen.getByText('of 10')).toBeInTheDocument());
+  });
+
+  it('does NOT expose pre-answer audio buttons on Vocabulary & Spelling questions (prevents audio spoiler) but provides audio in feedback drawer', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99); // Picks Vocabulary & Spelling (non-audio)
+
+    render(
+      <Quiz
+        data={{
+          commonWords: [{ phrase: 'Water', meaning: 'A clear drink', pronunciation: '/ˈwɔːtər/' }],
+        }}
+      />
+    );
+
+    expect(screen.getByText('A clear drink')).toBeInTheDocument();
+    // Pre-answer audio toolbar & inline speaker must be hidden so the learner cannot play the hidden answer
+    expect(screen.queryByRole('button', { name: 'Play audio' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Play audio slowly at 0.7x speed' })).not.toBeInTheDocument();
+    expect(document.querySelector('.quiz-prompt-audio')).toBeNull();
+
+    // After answering, pronunciation button is available in the feedback drawer
+    const input = screen.getByPlaceholderText('Your answer here...');
+    fireEvent.change(input, { target: { value: 'Water' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+
+    expect(await screen.findByText('Correct!')).toBeInTheDocument();
+    expect(document.querySelector('.feedback-pronounce-btn')).not.toBeNull();
+  });
+
+  it('accepts natural spoken American English clock times like "two forty five" for 2:45', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99); // Picks Digits -> English Words (Time Telling)
+
+    render(
+      <Quiz
+        data={{
+          numbers: [{ phrase: 'Quarter to three', meaning: '2:45', pronunciation: '/ˈkwɔːrtər tuː θriː/' }],
+        }}
+      />
+    );
+
+    expect(screen.getByText('2:45')).toBeInTheDocument();
+    // Time Telling should also hide pre-answer audio so the spoken answer is not leaked
+    expect(screen.queryByRole('button', { name: 'Play audio' })).not.toBeInTheDocument();
+
+    const input = screen.getByPlaceholderText('Your answer here...');
+    fireEvent.change(input, { target: { value: 'two forty five' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+
+    expect(await screen.findByText('Correct!')).toBeInTheDocument();
   });
 });

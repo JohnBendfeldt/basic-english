@@ -10,6 +10,7 @@ import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
 import englishData from './data/englishData';
 import ErrorBoundary from './components/ErrorBoundary';
+import NativeLanguageGateway from './components/NativeLanguageGateway';
 import { initVoices, cancelAllSpeech } from './utils/speech';
 import { scrollToTop } from './utils/useModalAccessibility';
 
@@ -369,6 +370,7 @@ const App: React.FC = () => {
       </header>
       
       <main id="main-content" tabIndex={-1}>
+        {speechInitialized && <NativeLanguageGateway activeSection={activeSection} />}
         {renderActiveSection()}
       </main>
       
