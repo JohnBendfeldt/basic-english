@@ -119,12 +119,12 @@ const getLocalWordProgress = (): Record<string, WordProgress> => {
         localStorage.removeItem(LEGACY_STORAGE_WORDS_KEY);
       }
     }
-    if (!raw) return {};
+    if (!raw) return Object.create(null);
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return {};
+      return Object.create(null);
     }
-    const safeRecord: Record<string, WordProgress> = {};
+    const safeRecord: Record<string, WordProgress> = Object.create(null);
     for (const [key, val] of Object.entries(parsed)) {
       if (!isSafeWordId(key) || !val || typeof val !== 'object' || Array.isArray(val)) continue;
       const obj = val as Record<string, unknown>;
@@ -145,7 +145,7 @@ const getLocalWordProgress = (): Record<string, WordProgress> => {
     return safeRecord;
   } catch (err) {
     console.warn('Failed to parse local word progress:', err);
-    return {};
+    return Object.create(null);
   }
 };
 

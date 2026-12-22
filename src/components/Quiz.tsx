@@ -1162,11 +1162,19 @@ const Quiz: React.FC<QuizProps> = ({ data }) => {
     const cat = newCategory !== undefined ? newCategory : activeCategory;
     if (newGoal !== undefined && newGoal !== sessionGoal) {
       setSessionGoal(goal);
-      localStorage.setItem('english_quiz_goal', goal.toString());
+      try {
+        localStorage.setItem('english_quiz_goal', goal.toString());
+      } catch {
+        // Ignore storage quota/access errors
+      }
     }
     if (newCategory !== undefined && newCategory !== activeCategory) {
       setActiveCategory(cat);
-      localStorage.setItem('english_quiz_category', cat);
+      try {
+        localStorage.setItem('english_quiz_category', cat);
+      } catch {
+        // Ignore storage quota/access errors
+      }
     }
     askedQuestionsRef.current.clear();
     lastAutoPlayedKeyRef.current = null;
@@ -1192,7 +1200,11 @@ const Quiz: React.FC<QuizProps> = ({ data }) => {
   const handleCategoryChange = useCallback((cat: QuizCategoryFilter) => {
     if (isSessionComplete) {
       setActiveCategory(cat);
-      localStorage.setItem('english_quiz_category', cat);
+      try {
+        localStorage.setItem('english_quiz_category', cat);
+      } catch {
+        // Ignore storage quota/access errors
+      }
       return;
     }
     if (cat === activeCategory) return;
@@ -1238,7 +1250,11 @@ const Quiz: React.FC<QuizProps> = ({ data }) => {
 
   const handleGoalChange = (newGoal: number) => {
     if (newGoal === sessionGoal) return;
-    localStorage.setItem('english_quiz_goal', newGoal.toString());
+    try {
+      localStorage.setItem('english_quiz_goal', newGoal.toString());
+    } catch {
+      // Ignore storage quota/access errors
+    }
     setSessionGoal(newGoal);
 
     // If user already reached or exceeded the new goal, finish session right away
@@ -1867,7 +1883,11 @@ const Quiz: React.FC<QuizProps> = ({ data }) => {
                     className={`recap-goal-btn ${sessionGoal === count ? 'active' : ''}`}
                     onClick={() => {
                       setSessionGoal(count);
-                      localStorage.setItem('english_quiz_goal', count.toString());
+                      try {
+                        localStorage.setItem('english_quiz_goal', count.toString());
+                      } catch {
+                        // Ignore storage quota/access errors
+                      }
                     }}
                     title={`Set next quiz to ${count} questions`}
                   >
