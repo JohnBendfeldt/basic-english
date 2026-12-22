@@ -33,7 +33,8 @@ export default defineConfig({
                 p.has('error') ||
                 p.has('token') ||
                 p.has('access_token') ||
-                p.has('id_token')
+                p.has('id_token') ||
+                p.has('refresh_token')
               ) {
                 return false;
               }
