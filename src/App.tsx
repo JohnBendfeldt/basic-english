@@ -15,34 +15,47 @@ import { initVoices, cancelAllSpeech } from './utils/speech';
 import { scrollToTop } from './utils/useModalAccessibility';
 
 // Map URL paths to section IDs and SEO metadata
+const HOME_META = {
+  title: 'Basic English | Free Online English for Beginners',
+  description:
+    'Learn basic English online for free. Study the English alphabet & phonics, essential phrases, common words, and numbers with studio neural audio and interactive quizzes. Perfect for ESL beginners.',
+};
+
 const SECTION_META: Record<string, { title: string; description: string }> = {
   alphabet: {
-    title: 'English Alphabet & Phonics | Basic English',
-    description: 'Learn the 26 letters of the English alphabet with phonics, pronunciation guides, and audio examples. Free interactive English alphabet chart for beginners.',
+    title: 'English Alphabet & Phonics: 26 Letters & Free Audio',
+    description:
+      'Learn all 26 letters of the English alphabet with phonics sounds, IPA pronunciation guides, example words, and free studio neural audio for ESL beginners.',
   },
   phrases: {
     title: 'Basic English Phrases | Basic English',
-    description: 'Learn essential English phrases for beginners with native audio pronunciation. Greetings, introductions, everyday polite expressions, and travel essentials.',
+    description:
+      'Learn essential English phrases for beginners with native audio pronunciation. Greetings, introductions, everyday polite expressions, and travel essentials.',
   },
   numbers: {
-    title: 'English Numbers & Time | Basic English',
-    description: 'Learn English numbers and how to tell time with native audio pronunciation. Count in English from 0 to 100 and beyond. Free interactive number lessons.',
+    title: 'Numbers in English (0–1,000) & Time: Free Chart & Audio',
+    description:
+      'Learn numbers in English from 0 to 1,000 (1–100, tens & thousands) and how to tell time with pronunciation guides and free studio neural audio.',
   },
   words: {
     title: 'Common English Words | Basic English',
-    description: 'Learn high-frequency English vocabulary with audio pronunciation and contextual definitions. Build your English vocabulary with everyday words.',
+    description:
+      'Learn high-frequency English vocabulary with audio pronunciation and contextual definitions. Build your English vocabulary with everyday words.',
   },
   quiz: {
     title: 'English Quiz | Basic English',
-    description: 'Test your English knowledge with interactive quizzes covering alphabet, phonics, vocabulary, numbers, and everyday phrases. Free English language practice.',
+    description:
+      'Test your English knowledge with interactive quizzes covering alphabet, phonics, vocabulary, numbers, and everyday phrases. Free English language practice.',
   },
   privacy: {
     title: 'Privacy Policy | Basic English',
-    description: 'Privacy Policy for Basic English (basicenglish.school / basicenglish.academy). Learn how we protect your privacy, study progress, and data.',
+    description:
+      'Privacy Policy for Basic English (basicenglish.school / basicenglish.academy). Learn how we protect your privacy, study progress, and data.',
   },
   terms: {
     title: 'Terms of Service | Basic English',
-    description: 'Terms of Service for Basic English (basicenglish.school / basicenglish.academy). Free English language learning application terms and guidelines.',
+    description:
+      'Terms of Service for Basic English (basicenglish.school / basicenglish.academy). Free English language learning application terms and guidelines.',
   },
 };
 
@@ -77,12 +90,12 @@ const getSectionFromPath = (): string => {
 
 const updateMeta = (section: string) => {
   const safeSection = hasOwn(SECTION_META, section) ? section : 'alphabet';
-  const meta = SECTION_META[safeSection];
   const currentPath = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-  const canonicalUrl =
-    currentPath === '/' && safeSection === 'alphabet'
-      ? 'https://basicenglish.school/'
-      : `https://basicenglish.school${hasOwn(SECTION_TO_PATH, section) ? SECTION_TO_PATH[section] : '/alphabet'}`;
+  const isHomeRoute = currentPath === '/' && safeSection === 'alphabet';
+  const meta = isHomeRoute ? HOME_META : SECTION_META[safeSection];
+  const canonicalUrl = isHomeRoute
+    ? 'https://basicenglish.school/'
+    : `https://basicenglish.school${hasOwn(SECTION_TO_PATH, section) ? SECTION_TO_PATH[section] : '/alphabet'}`;
 
   document.title = meta.title;
   const descTag = document.querySelector('meta[name="description"]');
@@ -380,6 +393,29 @@ const App: React.FC = () => {
       />
       
       <footer>
+        <p className="footer-lesson-links">
+          {[
+            { id: 'alphabet', href: '/alphabet', label: 'English Alphabet' },
+            { id: 'phrases', href: '/phrases', label: 'Basic Phrases' },
+            { id: 'words', href: '/words', label: 'Common Words' },
+            { id: 'numbers', href: '/numbers', label: 'Numbers & Time' },
+            { id: 'quiz', href: '/quiz', label: 'Practice Quiz' },
+          ].map((item, idx) => (
+            <React.Fragment key={item.id}>
+              {idx > 0 && ' · '}
+              <a
+                href={item.href}
+                className="footer-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSectionChange(item.id);
+                }}
+              >
+                {item.label}
+              </a>
+            </React.Fragment>
+          ))}
+        </p>
         <p>
           © {new Date().getFullYear()} Basic English School · Created by{' '}
           <a
