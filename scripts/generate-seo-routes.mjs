@@ -11,10 +11,10 @@ const PERSON_ID = 'https://johnbendfeldt.com/#person';
 const ROUTES = [
   {
     path: '/alphabet',
-    title: 'English Alphabet & Phonics | Basic English',
+    title: 'English Alphabet & Phonics: 26 Letters & Free Audio',
     description:
-      'Learn the 26 letters of the English alphabet with phonics, pronunciation guides, and audio examples. Free interactive English alphabet chart for beginners.',
-    heading: 'English Alphabet & Phonics',
+      'Learn all 26 letters of the English alphabet with phonics sounds, IPA pronunciation guides, example words, and free studio neural audio for ESL beginners.',
+    heading: 'English Alphabet & Phonics — All 26 Letters',
     summary:
       'Master all 26 letters of the English alphabet with clear phonics sounds, IPA pronunciation guides, example words, and studio neural audio.',
   },
@@ -29,12 +29,12 @@ const ROUTES = [
   },
   {
     path: '/numbers',
-    title: 'English Numbers & Time | Basic English',
+    title: 'Numbers in English (0–1,000) & Time: Free Chart & Audio',
     description:
-      'Learn English numbers and how to tell time with native audio pronunciation. Count in English from 0 to 100 and beyond. Free interactive number lessons.',
-    heading: 'English Numbers & Telling Time',
+      'Learn numbers in English from 0 to 1,000 (1–100, tens & thousands) and how to tell time with pronunciation guides and free studio neural audio.',
+    heading: 'Numbers in English (0–1,000) & Telling Time',
     summary:
-      'Learn to count in English and tell time accurately with interactive pronunciation cards and studio neural audio.',
+      'Learn to count in English from 0 to 1,000 and tell time accurately with interactive pronunciation cards and studio neural audio.',
   },
   {
     path: '/words',
@@ -55,6 +55,21 @@ const ROUTES = [
       'Test your English phonics, vocabulary, numbers, and everyday phrases with adaptive typo-tolerant spaced-repetition quizzes.',
   },
 ];
+
+const ROUTE_FAQS = {
+  '/alphabet': [
+    {
+      question: 'How many letters are in the English alphabet?',
+      answer: 'The English alphabet has 26 letters (5 main vowels A, E, I, O, U and 21 consonants), each presented here with phonics sounds, IPA notation, and studio audio.',
+    },
+  ],
+  '/numbers': [
+    {
+      question: 'What English numbers are included in this free chart?',
+      answer: 'This guide covers counting in English from 0 to 1,000 (including 1–20, tens up to 100, and hundreds up to 1,000) plus telling time with native audio.',
+    },
+  ],
+};
 
 const escapeHtml = (value) =>
   value
@@ -101,6 +116,22 @@ export function buildRouteJsonLd(baseJsonLd, route) {
     }
   );
 
+  const faqs = ROUTE_FAQS[route.path];
+  if (faqs && faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
   return {
     ...baseJsonLd,
     '@graph': graph,
@@ -125,6 +156,30 @@ export function generateSeoRoutes() {
     const escapedCanonical = escapeHtml(canonicalUrl);
     const escapedTitle = escapeHtml(route.title);
     const escapedDesc = escapeHtml(route.description);
+
+    const navHtml = `      <nav aria-label="Lessons and resources">
+        <ul>
+          <li><a href="/">Basic English Home</a></li>
+          <li><a href="/alphabet">English Alphabet &amp; Phonics</a></li>
+          <li><a href="/phrases">Basic English Phrases</a></li>
+          <li><a href="/numbers">English Numbers &amp; Time</a></li>
+          <li><a href="/words">Common English Words</a></li>
+          <li><a href="/quiz">English Quiz</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="https://basiclanguage.school/">Basic Language School – Learn 15 World Languages Free</a></li>
+          <li><a href="https://basiclanguage.school/learn/en/grammar">English Grammar &amp; 14 Native Languages on Basic Language School</a></li>
+          <li><a href="https://basicfrench.org/">Basic French – Free Online French for Beginners</a></li>
+          <li><a href="https://basicrussian.org/">Basic Russian – Free Online Russian for Beginners</a></li>
+        </ul>
+      </nav>`;
+
+    const staticShellHtml = `<main>
+      <h1>${escapeHtml(route.heading)}</h1>
+      <p>${escapeHtml(route.summary)}</p>
+      <p>Free online ESL course by <a href="https://johnbendfeldt.com/" rel="author">John Bendfeldt</a>.</p>
+${navHtml}
+    </main>`;
 
     let html = template
       .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapedTitle}</title>`)
@@ -161,23 +216,12 @@ export function generateSeoRoutes() {
         () => `<noscript>
       <h1>${escapeHtml(route.heading)}</h1>
       <p>${escapeHtml(route.summary)} Created by <a href="https://johnbendfeldt.com/" rel="author">John Bendfeldt</a>. Please enable JavaScript to use the full interactive app.</p>
-      <nav aria-label="Lessons and resources">
-        <ul>
-          <li><a href="/">Basic English Home</a></li>
-          <li><a href="/alphabet">English Alphabet &amp; Phonics</a></li>
-          <li><a href="/phrases">Basic English Phrases</a></li>
-          <li><a href="/numbers">English Numbers &amp; Time</a></li>
-          <li><a href="/words">Common English Words</a></li>
-          <li><a href="/quiz">English Quiz</a></li>
-          <li><a href="/privacy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="https://basiclanguage.school/">Basic Language School – Learn 15 World Languages Free</a></li>
-          <li><a href="https://basiclanguage.school/learn/en/grammar">English Grammar &amp; 14 Native Languages on Basic Language School</a></li>
-          <li><a href="https://basicfrench.org/">Basic French – Free Online French for Beginners</a></li>
-          <li><a href="https://basicrussian.org/">Basic Russian – Free Online Russian for Beginners</a></li>
-        </ul>
-      </nav>
+${navHtml}
     </noscript>`
+      )
+      .replace(
+        /<div\s+id="root"><\/div>/i,
+        () => `<div id="root">${staticShellHtml}</div>`
       );
 
     if (baseJsonLd) {
